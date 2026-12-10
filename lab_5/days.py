@@ -1,14 +1,17 @@
 import random
-from data import INGREDIENTS
+from data import ingredients
+from inventory import add_item
 
-def supply(herbs):
+def give_ingredients(herbs):
     try:
-        got = 0
-        for _ in range(5):
-            options = [n for n in INGREDIENTS if herbs.can_add(n)]
-            if not options: break
-            herbs.add(random.choice(options))
-            got += 1
-        print("Інгредієнтів отримано:", got)
-    except (IndexError, TypeError, ValueError) as e:
-        print("Помилка поставки:", e)
+        count = 0
+
+        for i in range(5):
+            name = random.choice(ingredients)
+            add_item(herbs, name, 25, 25)
+            count += 1
+
+        print("Отримано інгредієнтів:", count)
+
+    except:
+        print("Помилка отримання інгредієнтів!")
