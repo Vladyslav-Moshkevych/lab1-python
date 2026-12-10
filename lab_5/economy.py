@@ -1,11 +1,21 @@
-from data import POTIONS
+from data import prices
 
-def sell(bottles, gold):
+def sell_potions(bottles, gold):
     try:
-        earned = sum(POTIONS.get(n, 10) * q for n, q in bottles.items.items())
-        bottles.items.clear()
-        print("Продано за", earned, "золота.")
-        return gold + earned
-    except (TypeError, ValueError) as e:
-        print("Помилка продажу:", e)
+        earned = 0
+
+        for name in bottles:
+            earned += prices[name] * bottles[name]
+
+        gold += earned
+        bottles.clear()
+
+        print("Зілля продано!")
+        print("Отримано золота:", earned)
+        print("Всього золота:", gold)
+
+        return gold
+
+    except:
+        print("Помилка під час продажу!")
         return gold
