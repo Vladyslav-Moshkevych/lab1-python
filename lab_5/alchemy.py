@@ -1,14 +1,26 @@
-from data import RECIPES
+from data import potions, prices
+from inventory import remove_item, add_item
 
-def brew(name, herbs, bottles):
+def brew_potion(herbs, bottles):
     try:
-        r = RECIPES[name]
-        if any(herbs.items.get(k, 0) < v for k, v in r["ingredients"].items()):
-            print("Не вистачає інгредієнтів."); return
-        if not bottles.can_add(name):
-            print("Інвентар зіль повний."); return
-        for k, v in r["ingredients"].items(): herbs.remove(k, v)
-        bottles.add(name)
-        print("Готово:", name)
-    except (KeyError, TypeError, ValueError) as e:
-        print("Помилка:", e)
+        print("Вибери зілля:")
+
+        for i in range(len(potions)):
+            print(i + 1, "-", potions[i])
+
+        choice = int(input("Твій вибір: "))
+
+        if choice >= 1 and choice <= len(potions):
+            name = potions[choice - 1]
+
+            if len(bottles) < 10:
+                add_item(bottles, name, 10, 10)
+                print("Зілля приготовлено!")
+            else:
+                print("Інвентар зіль повний!")
+
+        else:
+            print("Неправильний номер!")
+
+    except:
+        print("Помилка приготування зілля!")
